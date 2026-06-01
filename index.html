@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Guatemala | Lugares Turisticos y Codigos QR</title>
+  <style>
+    :root {
+      --ink: #16211f;
+      --muted: #5b6963;
+      --line: #d8ded9;
+      --paper: #f7f4ed;
+      --white: #fffdf8;
+      --leaf: #1f7a5a;
+      --sun: #f2b84b;
+      --lake: #247f9e;
+      --rose: #bc4a57;
+      --shadow: 0 18px 42px rgba(22, 33, 31, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(12, 24, 22, 0.18), rgba(12, 24, 22, 0.74)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Antigua_Guatemala_Arch.jpg") center/cover;
+      color: white;
+    }
+
+    .hero__content {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 64px 0 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 22px 0 16px;
+      font-size: clamp(2.55rem, 7vw, 5.65rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .button--ghost {
+      background: rgba(0, 0, 0, 0.2);
+      color: white;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 58px;
+    }
+
+    .tour-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: -78px;
+      margin-bottom: 42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat {
+      min-height: 120px;
+      padding: 20px;
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      line-height: 1.02;
+    }
+
+    .section-head p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .places {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .place {
+      display: grid;
+      grid-template-columns: minmax(210px, 0.95fr) minmax(230px, 1.05fr);
+      min-height: 334px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 10px 24px rgba(22, 33, 31, 0.08);
+    }
+
+    .place__media {
+      min-height: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .place__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.56));
+    }
+
+    .place__tag {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .place__body {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12px;
+      padding: 22px;
+    }
+
+    .place h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.08;
+    }
+
+    .place p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .place__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef2ef;
+      color: #33413d;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .qr-row {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .qr {
+      width: 106px;
+      height: 106px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .qr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .qr-copy a {
+      color: var(--leaf);
+      font-weight: 800;
+    }
+
+    .schedule {
+      margin-top: 46px;
+      padding: 30px;
+      border-radius: 8px;
+      background: #172420;
+      color: white;
+    }
+
+    .schedule h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      min-height: 132px;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--sun);
+    }
+
+    footer {
+      padding: 26px 16px 36px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .tour-strip,
+      .timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .places {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        min-height: 82vh;
+      }
+
+      .hero__content {
+        padding-bottom: 34px;
+      }
+
+      .tour-strip,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .tour-strip {
+        margin-top: -38px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+      }
+
+      .place {
+        grid-template-columns: 1fr;
+      }
+
+      .place__media {
+        min-height: 220px;
+      }
+
+      .qr-row {
+        grid-template-columns: 96px 1fr;
+      }
+
+      .qr {
+        width: 96px;
+        height: 96px;
+      }
+
+      .schedule {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <div class="hero__content">
+      <span class="eyebrow">Tour cultural y natural</span>
+      <h1>Lugares turisticos visitados en el tour</h1>
+      <p>Una guia visual con los destinos recorridos, datos rapidos y un codigo QR por cada parada para abrir su ubicacion desde el celular.</p>
+      <div class="hero__actions">
+        <a class="button" href="#lugares">Ver lugares</a>
+        <a class="button button--ghost" href="#itinerario">Itinerario</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tour-strip" aria-label="Resumen del tour">
+      <div class="stat">
+        <strong>5</strong>
+        <span>Destinos principales</span>
+      </div>
+      <div class="stat">
+        <strong>QR</strong>
+        <span>Codigo por lugar</span>
+      </div>
+      <div class="stat">
+        <strong>360</strong>
+        <span>Experiencia fotografica</span>
+      </div>
+      <div class="stat">
+        <strong>GT</strong>
+        <span>Cultura, naturaleza e historia</span>
+      </div>
+    </section>
+
+    <section id="lugares">
+      <div class="section-head">
+        <h2>Paradas del recorrido</h2>
+        <p>Escanea el QR de cada tarjeta para abrir la referencia del destino. Puedes reemplazar los enlaces por formularios, mapas o fichas informativas propias.</p>
+      </div>
+
+      <div class="places" id="places"></div>
+    </section>
+
+    <section class="schedule" id="itinerario">
+      <h2>Itinerario sugerido</h2>
+      <div class="timeline">
+        <div class="step">
+          <b>08:00 AM</b>
+          Salida y bienvenida del grupo.
+        </div>
+        <div class="step">
+          <b>10:30 AM</b>
+          Primera parada para fotos y explicacion historica.
+        </div>
+        <div class="step">
+          <b>01:00 PM</b>
+          Almuerzo con gastronomia local.
+        </div>
+        <div class="step">
+          <b>03:30 PM</b>
+          Recorrido final y cierre con escaneo de QR.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Pagina web del tour | Lugares visitados con codigo QR
+  </footer>
+
+  <script>
+    const places = [
+      {
+        name: "Casa Santo Domingo",
+        area: "Antigua Guatemala",
+        category: "Hotel museo",
+        time: "1 hora",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Santo_Domingo,_Antigua_Guatemala.jpg",
+        description: "Complejo historico construido sobre el antiguo convento de Santo Domingo, reconocido por sus ruinas, jardines, arte religioso y espacios culturales.",
+        link: "https://www.google.com/maps/search/?api=1&query=Casa%20Santo%20Domingo%20Antigua%20Guatemala"
+      },
+      {
+        name: "Fabrica y Museo de Jade",
+        area: "Antigua Guatemala",
+        category: "Arte y cultura",
+        time: "45 min",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jadeite_jade_Guatemala.jpg",
+        description: "Espacio dedicado al jade guatemalteco, su valor en la cultura maya y el proceso artesanal para convertirlo en piezas de joyeria y arte.",
+        link: "https://www.google.com/maps/search/?api=1&query=Fabrica%20y%20Museo%20de%20Jade%20Antigua%20Guatemala"
+      },
+      {
+        name: "Arco Santa Catarina",
+        area: "Antigua Guatemala",
+        category: "Monumento",
+        time: "30 min",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Antigua_Guatemala_Arch.jpg",
+        description: "Uno de los simbolos mas fotografiados de Antigua Guatemala, ubicado sobre una calle empedrada con vista hacia el volcan de Agua.",
+        link: "https://www.google.com/maps/search/?api=1&query=Arco%20Santa%20Catarina%20Antigua%20Guatemala"
+      },
+      {
+        name: "Convento Las Capuchinas",
+        area: "Antigua Guatemala",
+        category: "Arquitectura colonial",
+        time: "1 hora",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Convento_de_las_Capuchinas,_Antigua_Guatemala.jpg",
+        description: "Ruinas coloniales del siglo XVIII con patios, pasillos, celdas y detalles arquitectonicos que muestran la vida conventual de la epoca.",
+        link: "https://www.google.com/maps/search/?api=1&query=Convento%20Las%20Capuchinas%20Antigua%20Guatemala"
+      },
+      {
+        name: "Museo de Plateria",
+        area: "Antigua Guatemala",
+        category: "Museo artesanal",
+        time: "45 min",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Antigua_Guatemala_Arch.jpg",
+        description: "Lugar para conocer piezas, tecnicas y tradiciones relacionadas con la plateria y el trabajo artesanal en Antigua Guatemala.",
+        link: "https://www.google.com/maps/search/?api=1&query=Museo%20de%20Plateria%20Antigua%20Guatemala"
+      }
+    ];
+
+    const placesContainer = document.querySelector("#places");
+    const qrBase = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=10&data=";
+
+    placesContainer.innerHTML = places.map((place) => {
+      const qrUrl = `${qrBase}${encodeURIComponent(place.link)}`;
+      return `
+        <article class="place">
+          <div class="place__media" style="background-image: url('${place.image}')">
+            <span class="place__tag">${place.area}</span>
+          </div>
+          <div class="place__body">
+            <div>
+              <h3>${place.name}</h3>
+              <div class="place__meta">
+                <span class="pill">${place.category}</span>
+                <span class="pill">${place.time}</span>
+              </div>
+            </div>
+            <p>${place.description}</p>
+            <div class="qr-row">
+              <div class="qr">
+                <img src="${qrUrl}" alt="Codigo QR de ${place.name}" loading="lazy">
+              </div>
+              <div class="qr-copy">
+                <strong>Escanea el codigo QR</strong>
+                <a href="${place.link}" target="_blank" rel="noopener">Abrir ubicacion</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  </script>
+</body>
+</html>
